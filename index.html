@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Управление пользователями - Удалённая БД</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-database"></i> Управление удалённой базой данных</h1>
+            <p class="subtitle">Веб-интерфейс для работы с таблицей пользователей</p>
+        </header>
+
+        <div class="main-content">
+            <div class="connection-section card">
+                <h2><i class="fas fa-plug"></i> Подключение к БД</h2>
+                <div class="connection-status">
+                    <div class="status-indicator active" id="status-indicator"></div>
+                    <span id="status-text">Подключено к PostgreSQL (192.168.1.100:5432)</span>
+                </div>
+                <div class="connection-details">
+                    <p><strong>База данных:</strong> mydb</p>
+                    <p><strong>Пользователь:</strong> myuser</p>
+                    <p><strong>Таблица:</strong> users</p>
+                </div>
+            </div>
+
+            <div class="data-section">
+                <div class="card table-card">
+                    <h2><i class="fas fa-table"></i> Таблица пользователей</h2>
+                    <div class="table-controls">
+                        <button id="refresh-btn" class="btn"><i class="fas fa-sync-alt"></i> Обновить данные</button>
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="search-input" placeholder="Поиск пользователей...">
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table id="users-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Имя</th>
+                                    <th>Возраст</th>
+                                    <th>Email</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-table-body">
+                                <!-- Данные будут загружены через JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-info">
+                        <p id="table-count">Загружается информация о пользователях...</p>
+                    </div>
+                </div>
+
+                <div class="forms-container">
+                    <div class="card form-card">
+                        <h2><i class="fas fa-user-plus"></i> Добавить пользователя</h2>
+                        <form id="add-user-form">
+                            <div class="form-group">
+                                <label for="name">Имя:</label>
+                                <input type="text" id="name" name="name" required placeholder="Введите имя">
+                            </div>
+                            <div class="form-group">
+                                <label for="age">Возраст:</label>
+                                <input type="number" id="age" name="age" required min="1" max="120" placeholder="Возраст">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email:</label>
+                                <input type="email" id="email" name="email" required placeholder="email@example.com">
+                            </div>
+                            <button type="submit" class="btn btn-primary"><i class="fas fa-plus-circle"></i> Добавить пользователя</button>
+                        </form>
+                        <div id="add-result" class="result-message"></div>
+                    </div>
+
+                    <div class="card form-card">
+                        <h2><i class="fas fa-user-edit"></i> Редактировать пользователя</h2>
+                        <form id="edit-user-form">
+                            <div class="form-group">
+                                <label for="edit-id">ID пользователя:</label>
+                                <input type="number" id="edit-id" name="id" required placeholder="Введите ID" min="1">
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-name">Имя:</label>
+                                <input type="text" id="edit-name" name="name" required placeholder="Новое имя">
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-age">Возраст:</label>
+                                <input type="number" id="edit-age" name="age" required min="1" max="120" placeholder="Новый возраст">
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-email">Email:</label>
+                                <input type="email" id="edit-email" name="email" required placeholder="Новый email">
+                            </div>
+                            <button type="submit" class="btn btn-warning"><i class="fas fa-save"></i> Обновить данные</button>
+                            <button type="button" id="clear-edit-form" class="btn btn-secondary"><i class="fas fa-times"></i> Очистить</button>
+                        </form>
+                        <div id="edit-result" class="result-message"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section card">
+                <h2><i class="fas fa-info-circle"></i> Информация о системе</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <h3><i class="fas fa-code"></i> Фронтенд</h3>
+                        <p>HTML5, CSS3, JavaScript</p>
+                    </div>
+                    <div class="info-item">
+                        <h3><i class="fas fa-server"></i> Бэкенд (эмуляция)</h3>
+                        <p>Node.js / Express.js</p>
+                    </div>
+                    <div class="info-item">
+                        <h3><i class="fas fa-database"></i> База данных</h3>
+                        <p>PostgreSQL / MySQL (эмулируется)</p>
+                    </div>
+                    <div class="info-item">
+                        <h3><i class="fas fa-shield-alt"></i> Безопасность</h3>
+                        <p>PDO / подготовленные запросы</p>
+                    </div>
+                </div>
+                <div class="note">
+                    <p><strong>Примечание:</strong> В реальном проекте PHP/Python части были бы на сервере для безопасного подключения к БД. Здесь мы эмулируем работу с удалённой БД через JavaScript.</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Практическая работа 8. Разработка интерфейса для работы с удалённой БД</p>
+            <p>Для демонстрации: <button id="demo-data-btn" class="btn btn-small">Загрузить демо-данные</button></p>
+        </footer>
+    </div>
+
+    <!-- Модальное окно для подтверждения удаления -->
+    <div id="delete-modal" class="modal">
+        <div class="modal-content">
+            <h3><i class="fas fa-exclamation-triangle"></i> Подтверждение удаления</h3>
+            <p id="delete-message">Вы действительно хотите удалить этого пользователя?</p>
+            <div class="modal-actions">
+                <button id="confirm-delete" class="btn btn-danger">Удалить</button>
+                <button id="cancel-delete" class="btn btn-secondary">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
